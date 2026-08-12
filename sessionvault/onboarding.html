@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to SessionVault</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="ob-container">
+    <!-- Hero Section -->
+    <header class="ob-hero">
+      <div class="ob-hero__icon">🔒</div>
+      <h1 class="ob-hero__title">Welcome to SessionVault</h1>
+      <p class="ob-hero__subtitle">Never lose your tabs again. Save, organize, and instantly restore your browsing sessions.</p>
+    </header>
+
+    <!-- Steps -->
+    <div class="ob-steps">
+      <!-- Step 1 -->
+      <div class="ob-step" id="step-1">
+        <div class="ob-step__number">1</div>
+        <div class="ob-step__content">
+          <h2 class="ob-step__title">Save Your Sessions</h2>
+          <p class="ob-step__text">Click the <strong>Save</strong> button or press <kbd>Ctrl+Shift+S</kbd> to capture all your open tabs — including tab groups, pinned tabs, and window positions.</p>
+          <div class="ob-step__visual">
+            <div class="ob-mock-tabs">
+              <div class="ob-mock-tab ob-mock-tab--active">📄 Research Paper</div>
+              <div class="ob-mock-tab">📊 Analytics</div>
+              <div class="ob-mock-tab">📧 Gmail</div>
+              <div class="ob-mock-tab">🛒 Shopping</div>
+              <div class="ob-mock-tab">📰 News</div>
+            </div>
+            <div class="ob-save-arrow">→ 💾</div>
+            <div class="ob-saved-badge">✅ 5 tabs saved!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="ob-step" id="step-2">
+        <div class="ob-step__number">2</div>
+        <div class="ob-step__content">
+          <h2 class="ob-step__title">Organize with Workspaces</h2>
+          <p class="ob-step__text">Group your sessions into workspaces — <strong>Work</strong>, <strong>Research</strong>, <strong>Personal</strong>, or create your own. Instantly switch context with one click.</p>
+          <div class="ob-step__visual">
+            <div class="ob-workspaces-demo">
+              <div class="ob-ws-pill ob-ws-pill--work">💼 Work</div>
+              <div class="ob-ws-pill ob-ws-pill--research">🔬 Research</div>
+              <div class="ob-ws-pill ob-ws-pill--personal">🏠 Personal</div>
+              <div class="ob-ws-pill ob-ws-pill--custom">🎮 Gaming</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="ob-step" id="step-3">
+        <div class="ob-step__number">3</div>
+        <div class="ob-step__content">
+          <h2 class="ob-step__title">Restore Instantly</h2>
+          <p class="ob-step__text">Bring back any session in one click. Open in a new window, replace your current tabs, or append to what you have. Tab groups and pinned tabs are restored automatically.</p>
+          <div class="ob-step__visual">
+            <div class="ob-restore-options">
+              <div class="ob-restore-opt">🪟 New Window</div>
+              <div class="ob-restore-opt">🔄 Replace Current</div>
+              <div class="ob-restore-opt">➕ Append</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="ob-step" id="step-4">
+        <div class="ob-step__number">4</div>
+        <div class="ob-step__content">
+          <h2 class="ob-step__title">Auto-Save Safety Net</h2>
+          <p class="ob-step__text">SessionVault automatically saves your tabs every 15 minutes (configurable). If Chrome crashes or you accidentally close everything, your tabs are waiting for you.</p>
+          <div class="ob-step__visual">
+            <div class="ob-autosave-demo">
+              <div class="ob-autosave-pulse"></div>
+              <span>Auto-saving every 15 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Permissions -->
+    <section class="ob-permissions">
+      <h3 class="ob-permissions__title">What SessionVault Needs</h3>
+      <div class="ob-permissions__list">
+        <div class="ob-perm">
+          <span class="ob-perm__icon">🔒</span>
+          <div>
+            <strong>Tabs</strong>
+            <p>Read your open tabs to save and restore sessions</p>
+          </div>
+        </div>
+        <div class="ob-perm">
+          <span class="ob-perm__icon">💾</span>
+          <div>
+            <strong>Storage</strong>
+            <p>Save sessions locally on your device — nothing leaves your browser</p>
+          </div>
+        </div>
+        <div class="ob-perm">
+          <span class="ob-perm__icon">⏰</span>
+          <div>
+            <strong>Alarms</strong>
+            <p>Run auto-save in the background at your configured interval</p>
+          </div>
+        </div>
+      </div>
+      <div class="ob-privacy-note">
+        <strong>🛡️ 100% Private:</strong> All data stored locally on your device. No cloud, no accounts, no tracking. Your browsing data never leaves your browser.
+      </div>
+    </section>
+
+    <!-- Keyboard shortcuts -->
+    <section class="ob-shortcuts">
+      <h3 class="ob-shortcuts__title">Keyboard Shortcuts</h3>
+      <div class="ob-shortcuts__list">
+        <div class="ob-shortcut">
+          <kbd>Ctrl+Shift+S</kbd>
+          <span>Quick-save current session</span>
+        </div>
+        <div class="ob-shortcut">
+          <kbd>Ctrl+Shift+V</kbd>
+          <span>Open SessionVault panel</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="ob-cta">
+      <button class="ob-cta__btn" id="btn-get-started">
+        Get Started — Save Your First Session
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <p class="ob-cta__hint">Click the 🔒 icon in your toolbar or press <kbd>Ctrl+Shift+V</kbd> to open the side panel</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ob-footer">
+      <p>SessionVault v1.0.0 · <a href="https://ssrishabh96.github.io/chrome-extensions/privacy/sessionvault.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

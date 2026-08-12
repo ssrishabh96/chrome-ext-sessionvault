@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "SessionVault: Tab Session & Workspace Manager",
+  "version": "1.0.0",
+  "description": "Save, organize, and instantly restore tab sessions. Named workspaces, auto-save, tab group support, search, export. 100% private — all data stays local.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "tabs",
+    "tabGroups",
+    "alarms",
+    "contextMenus",
+    "favicon"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Open SessionVault"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "save-session": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Quick-save current session"
+    },
+    "open-sessionvault": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+V",
+        "mac": "Command+Shift+V"
+      },
+      "description": "Open SessionVault side panel"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://ssrishabh96.github.io/chrome-extensions/privacy/sessionvault.html"
+}

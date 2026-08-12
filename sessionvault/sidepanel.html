@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SessionVault</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- ─── Header ─────────────────────────────────────────────── -->
+  <header class="sv-header">
+    <div class="sv-header__top">
+      <div class="sv-header__brand">
+        <span class="sv-header__icon">🔒</span>
+        <h1 class="sv-header__title">SessionVault</h1>
+      </div>
+      <div class="sv-header__actions">
+        <button id="btn-save" class="sv-btn sv-btn--primary" title="Save current session" aria-label="Save session">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save
+        </button>
+        <button id="btn-settings" class="sv-btn sv-btn--ghost" title="Settings" aria-label="Open settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="sv-search">
+      <svg class="sv-search__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" class="sv-search__input" placeholder="Search sessions, tabs, domains..." aria-label="Search sessions">
+      <button id="btn-clear-search" class="sv-search__clear" hidden aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- Workspace tabs -->
+    <nav class="sv-workspaces" id="workspace-tabs" role="tablist" aria-label="Workspaces">
+      <!-- Dynamically populated -->
+    </nav>
+  </header>
+
+  <!-- ─── Main Content ───────────────────────────────────────── -->
+  <main class="sv-main" id="main-content">
+    <!-- Sessions list -->
+    <div id="view-sessions" class="sv-view sv-view--active">
+      <div class="sv-toolbar">
+        <div class="sv-toolbar__left">
+          <span class="sv-toolbar__count" id="session-count">0 sessions</span>
+          <label class="sv-toolbar__toggle">
+            <input type="checkbox" id="toggle-autosaves">
+            <span>Show auto-saves</span>
+          </label>
+        </div>
+        <div class="sv-toolbar__right">
+          <select id="sort-select" class="sv-select" aria-label="Sort sessions">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name A-Z</option>
+            <option value="tabs">Most tabs</option>
+            <option value="accessed">Recently restored</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="sessions-list" class="sv-sessions" role="list" aria-label="Saved sessions">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div id="empty-state" class="sv-empty" hidden>
+        <div class="sv-empty__icon">🔒</div>
+        <h3 class="sv-empty__title">No sessions saved yet</h3>
+        <p class="sv-empty__text">Click <strong>Save</strong> to capture your current tabs</p>
+        <p class="sv-empty__shortcut">or press <kbd>Ctrl+Shift+S</kbd></p>
+      </div>
+    </div>
+
+    <!-- Session Detail View -->
+    <div id="view-detail" class="sv-view" hidden>
+      <div class="sv-detail">
+        <button id="btn-back" class="sv-btn sv-btn--ghost sv-detail__back" aria-label="Back to sessions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back
+        </button>
+        <div class="sv-detail__header">
+          <h2 id="detail-name" class="sv-detail__name" contenteditable="true" role="textbox" aria-label="Session name"></h2>
+          <div class="sv-detail__meta">
+            <span id="detail-date" class="sv-detail__date"></span>
+            <span id="detail-count" class="sv-detail__count"></span>
+          </div>
+        </div>
+        <div class="sv-detail__actions">
+          <button id="btn-restore-detail" class="sv-btn sv-btn--primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Restore
+          </button>
+          <button id="btn-overwrite-detail" class="sv-btn sv-btn--ghost" title="Overwrite with current tabs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+            Overwrite
+          </button>
+          <button id="btn-duplicate-detail" class="sv-btn sv-btn--ghost" title="Duplicate session">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Duplicate
+          </button>
+          <button id="btn-delete-detail" class="sv-btn sv-btn--danger" title="Delete session">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Delete
+          </button>
+        </div>
+
+        <!-- Tags -->
+        <div class="sv-detail__tags">
+          <div class="sv-tags" id="detail-tags">
+            <!-- Dynamically populated -->
+          </div>
+          <input type="text" id="tag-input" class="sv-tag-input" placeholder="Add tag..." aria-label="Add tag">
+        </div>
+
+        <!-- Notes -->
+        <div class="sv-detail__notes">
+          <textarea id="detail-notes" class="sv-notes" placeholder="Add notes..." rows="3" aria-label="Session notes"></textarea>
+        </div>
+
+        <!-- Tabs list -->
+        <div class="sv-detail__tabs">
+          <h3 class="sv-detail__tabs-title">
+            Tabs <span id="detail-tab-count" class="sv-badge"></span>
+          </h3>
+          <div id="detail-tabs-list" class="sv-tab-list" role="list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Domains breakdown -->
+        <div class="sv-detail__domains">
+          <h3 class="sv-detail__domains-title">Top Domains</h3>
+          <div id="detail-domains" class="sv-domain-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="view-settings" class="sv-view" hidden>
+      <div class="sv-settings">
+        <button id="btn-settings-back" class="sv-btn sv-btn--ghost sv-detail__back" aria-label="Back to sessions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back
+        </button>
+        <h2 class="sv-settings__title">Settings</h2>
+
+        <!-- Auto-Save Settings -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Auto-Save</h3>
+          <label class="sv-settings__option">
+            <span>Enable auto-save</span>
+            <input type="checkbox" id="setting-autosave" class="sv-toggle">
+          </label>
+          <label class="sv-settings__option">
+            <span>Interval (minutes)</span>
+            <input type="number" id="setting-autosave-interval" class="sv-input sv-input--small" min="5" max="120" step="5">
+          </label>
+          <label class="sv-settings__option">
+            <span>Max auto-save snapshots</span>
+            <input type="number" id="setting-autosave-max" class="sv-input sv-input--small" min="5" max="100" step="5">
+          </label>
+          <button id="btn-clear-autosaves" class="sv-btn sv-btn--ghost sv-btn--sm">Clear all auto-saves</button>
+        </section>
+
+        <!-- Restore Settings -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Restore Behavior</h3>
+          <label class="sv-settings__option">
+            <span>Default restore mode</span>
+            <select id="setting-restore-mode" class="sv-select">
+              <option value="new-window">Open in new window</option>
+              <option value="current-window">Replace current window</option>
+              <option value="append">Append to current window</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Capture Settings -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Capture Options</h3>
+          <label class="sv-settings__option">
+            <span>Save tab groups</span>
+            <input type="checkbox" id="setting-tab-groups" class="sv-toggle">
+          </label>
+          <label class="sv-settings__option">
+            <span>Save pinned tabs</span>
+            <input type="checkbox" id="setting-pinned" class="sv-toggle">
+          </label>
+          <label class="sv-settings__option">
+            <span>Exclude internal pages (chrome://, etc.)</span>
+            <input type="checkbox" id="setting-exclude-internal" class="sv-toggle">
+          </label>
+        </section>
+
+        <!-- Display Settings -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Display</h3>
+          <label class="sv-settings__option">
+            <span>Show badge count</span>
+            <input type="checkbox" id="setting-badge" class="sv-toggle">
+          </label>
+          <label class="sv-settings__option">
+            <span>Theme</span>
+            <select id="setting-theme" class="sv-select">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Data Management -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Data</h3>
+          <div class="sv-settings__data-actions">
+            <button id="btn-export" class="sv-btn sv-btn--ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export All Data
+            </button>
+            <button id="btn-import" class="sv-btn sv-btn--ghost">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import Data
+            </button>
+            <input type="file" id="import-file" accept=".json" hidden>
+          </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Statistics</h3>
+          <div id="stats-grid" class="sv-stats-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Workspace Management -->
+        <section class="sv-settings__section">
+          <h3 class="sv-settings__section-title">Workspaces</h3>
+          <div id="workspace-manager" class="sv-workspace-manager">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="sv-workspace-add">
+            <input type="text" id="new-workspace-name" class="sv-input" placeholder="New workspace name..." aria-label="New workspace name">
+            <button id="btn-add-workspace" class="sv-btn sv-btn--ghost sv-btn--sm">Add</button>
+          </div>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="sv-settings__section sv-settings__section--danger">
+          <h3 class="sv-settings__section-title">Danger Zone</h3>
+          <button id="btn-clear-all" class="sv-btn sv-btn--danger">Delete All Sessions</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── Save Dialog ────────────────────────────────────────── -->
+  <div id="save-dialog" class="sv-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="save-dialog-title">
+    <div class="sv-dialog__overlay"></div>
+    <div class="sv-dialog__content">
+      <h3 id="save-dialog-title" class="sv-dialog__title">Save Session</h3>
+      <div class="sv-dialog__body">
+        <label class="sv-dialog__label">
+          Session name
+          <input type="text" id="save-name" class="sv-input" placeholder="e.g., Research Project" autofocus>
+        </label>
+        <label class="sv-dialog__label">
+          Workspace
+          <select id="save-workspace" class="sv-select">
+            <!-- Dynamically populated -->
+          </select>
+        </label>
+        <div class="sv-dialog__preview" id="save-preview">
+          <!-- Tab preview -->
+        </div>
+      </div>
+      <div class="sv-dialog__footer">
+        <button id="btn-save-cancel" class="sv-btn sv-btn--ghost">Cancel</button>
+        <button id="btn-save-confirm" class="sv-btn sv-btn--primary">Save Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Restore Dialog ─────────────────────────────────────── -->
+  <div id="restore-dialog" class="sv-dialog" hidden role="dialog" aria-modal="true">
+    <div class="sv-dialog__overlay"></div>
+    <div class="sv-dialog__content">
+      <h3 class="sv-dialog__title">Restore Session</h3>
+      <div class="sv-dialog__body">
+        <p>How would you like to restore this session?</p>
+        <div class="sv-restore-options">
+          <button class="sv-restore-option" data-mode="new-window">
+            <span class="sv-restore-option__icon">🪟</span>
+            <span class="sv-restore-option__label">New Window</span>
+            <span class="sv-restore-option__desc">Open tabs in a new window</span>
+          </button>
+          <button class="sv-restore-option" data-mode="current-window">
+            <span class="sv-restore-option__icon">🔄</span>
+            <span class="sv-restore-option__label">Replace Current</span>
+            <span class="sv-restore-option__desc">Replace tabs in this window</span>
+          </button>
+          <button class="sv-restore-option" data-mode="append">
+            <span class="sv-restore-option__icon">➕</span>
+            <span class="sv-restore-option__label">Append</span>
+            <span class="sv-restore-option__desc">Add to current window</span>
+          </button>
+        </div>
+      </div>
+      <div class="sv-dialog__footer">
+        <button id="btn-restore-cancel" class="sv-btn sv-btn--ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Toast notifications ────────────────────────────────── -->
+  <div id="toast-container" class="sv-toast-container" aria-live="polite"></div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
